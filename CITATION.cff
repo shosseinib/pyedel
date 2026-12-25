@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use PyEDEL in your research, please cite the software using this metadata."
+title: "PyEDEL: An ensemble learning-based Python library over ensemble docking results"
+type: software
+abstract: "A target-agnostic Python library for ensemble learning over ensemble docking."
+authors:
+  - family-names: "Hosseini Balef"
+    given-names: "Seyed Sajad"
+repository-code: "https://github.com/shosseinib/pyedel"
+license: MIT
+version: "0.3.0"
+keywords:
+  - ensemble docking
+  - ensemble learning
+  - protein-ligand binding
+  - cheminformatics

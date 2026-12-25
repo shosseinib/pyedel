@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  POETRY_VIRTUALENVS_IN_PROJECT: "true"
+  POETRY_NO_INTERACTION: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  unit:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python-poetry
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run canonical unit suite and report coverage
+        run: |
+          poetry run python -m coverage run --source=pyedel -m pytest tests/unit -q
+          poetry run python -m coverage report
+          poetry run python -m coverage xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: coverage-python-${{ matrix.python }}
+          path: coverage.xml
+          retention-days: 14
+
+  quality-package:
+    name: Ruff and package integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python-poetry
+        with:
+          python-version: "3.14"
+      - run: poetry run ruff check src tests tools
+      - run: poetry run ruff format --check src tests tools
+      - run: poetry check
+      - run: poetry build
+      - run: poetry run python tools/ci/check_package.py
+
+  strict:
+    name: Strict Pyright
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python-poetry
+        with:
+          python-version: "3.14"
+      - name: Enforce full strict typing
+        run: |
+          poetry run python -m pyright --project pyrightconfig.json \
+            --pythonpath "$(poetry env info --executable)" --warnings

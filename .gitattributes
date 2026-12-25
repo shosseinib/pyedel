@@ -1,0 +1,4 @@
+tests/fixtures/prep/CMG_CCD_explicit_H.sdf whitespace=-blank-at-eol
+
+# Evidence-derived fixtures stay in the private Git checkout.
+tests/fixtures export-ignore

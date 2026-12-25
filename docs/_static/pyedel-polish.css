@@ -1,0 +1,78 @@
+/* Adapt Atlas V5.9 Paper and Ink colors to Furo's existing theme states. */
+body {
+  --color-brand-primary: #bd3b30;
+  --color-brand-content: #bd3b30;
+  --pyedel-heading: #18212a;
+  --pyedel-rule: #d3dadd;
+  --pyedel-surface: #f5f7f7;
+}
+
+body[data-theme="dark"] {
+  --color-brand-primary: #ff998d;
+  --color-brand-content: #ff998d;
+  --pyedel-heading: #f8f9f9;
+  --pyedel-rule: #43535f;
+  --pyedel-surface: #222d37;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --color-brand-primary: #ff998d;
+    --color-brand-content: #ff998d;
+    --pyedel-heading: #f8f9f9;
+    --pyedel-rule: #43535f;
+    --pyedel-surface: #222d37;
+  }
+}
+
+/* Keep spacing and geometry of Furo chrome and controls. */
+article {
+  line-height: 1.65;
+}
+
+article :is(h1, h2, h3, h4) {
+  color: var(--pyedel-heading);
+  letter-spacing: -0.02em;
+}
+
+article :is(h1, h2) {
+  font-weight: 650;
+}
+
+article a:not(.headerlink) {
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.15em;
+}
+
+article .highlight {
+  background: var(--pyedel-surface);
+  box-shadow: inset 2px 0 var(--pyedel-rule);
+}
+
+article table.docutils :is(th, td) {
+  border-color: var(--pyedel-rule);
+}
+
+article table.docutils thead th {
+  background: var(--pyedel-surface);
+}
+
+article :focus-visible {
+  outline: 2px solid var(--color-brand-content);
+  outline-offset: 2px;
+}
+
+.pyedel-version {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--pyedel-rule);
+}
+
+.pyedel-version summary {
+  cursor: pointer;
+}
+
+.pyedel-version ul {
+  margin: 0.35rem 0 0;
+  padding-inline-start: 1rem;
+}

@@ -1,0 +1,83 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter local state
+.ipynb_checkpoints/
+
+# IDE and desktop metadata
+.idea/
+.ideaBAK/
+*.iml
+.directory
+.vscode/
+
+# Local Poetry behavior
+poetry.toml
+
+# Local agent coordination and private development records
+/AGENTS.md
+/.cbmignore
+/project_artifacts/
+
+# Git hooks (compensating branch policy)
+.githooks/
+
+# Temporary and log files
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Frozen legacy/scientific workspace: relocated to ~/pg/pywedel_backups/test_legacy_20260826/
+/test/
+
+# Local refactor and generated codebase notes
+/pywedel_refactored/
+/docs/codebase/
+
+# Raw ChatGPT handoffs have validated authoritative copies under ~/org/dailyfeed/pyedel/
+/project_artifacts/chatArchives/
+
+# Root-level local archives
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.zip
+pyedel.tar*
+
+# Root-level scripts
+update-pyedel-archive.sh
+
+# Local CI analysis results; the approved baseline under ci/ is tracked.
+/.ci-results/
